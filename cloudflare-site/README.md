@@ -8,6 +8,8 @@ This directory is the Cloudflare Worker asset root. Keep each app on its own rou
 
 Deploy only this directory as the Worker asset root. Do not deploy the Bitruvian.Human.Puppyt repository root to this Worker; the purple React app is mirrored here under its dedicated route.
 
+Run the deploy command from the repository root. The root `wrangler.jsonc` points Wrangler at this directory, preventing the Vite `dist/` output from replacing the multi-app routes.
+
 ```sh
-npx wrangler deploy --assets . --name bitruvian-human-puppyt --compatibility-date 2026-12-03
+npx wrangler deploy
 ```

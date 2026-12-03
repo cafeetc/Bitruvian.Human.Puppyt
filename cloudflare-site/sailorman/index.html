@@ -101,7 +101,9 @@ header{display:flex;align-items:center;gap:16px;padding:0 18px;background:#30303
     const q = t * TAU * recipe.cadence + 0.06 * Math.sin(t * 0.47);
     const phaseR = q;
     const phaseL = q + Math.PI + 0.1 * Math.sin(t * 0.63);
+    const walking = kind === 'walk' || kind === 'march';
     const gaitArc = (phase, stride, lift) => {
+      if (!walking) return [0, 0, true];
       const cycle = phase / TAU;
       const u = ((cycle % 1) + 1) % 1;
       const stanceRatio = 0.62;

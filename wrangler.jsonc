@@ -1,0 +1,8 @@
+{
+  "name": "bitruvian-human-puppyt",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./cloudflare-site",
+    "not_found_handling": "404-page"
+  }
+}
