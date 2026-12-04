@@ -109,10 +109,10 @@ header{display:flex;align-items:center;gap:16px;padding:0 18px;background:#30303
     const t = Math.max(0, Number.isFinite(seconds) ? seconds : 0);
     const highJump = kind === 'high-jump';
     const jumpPhase = ((t * recipe.cadence) % 1 + 1) % 1;
-    const motionCadence = highJump ? 1.45 : recipe.cadence;
-    const q = t * TAU * motionCadence + 0.06 * Math.sin(t * 0.47);
+    const motionCadence = highJump ? recipe.cadence * 4 : recipe.cadence;
+    const q = t * TAU * motionCadence + (highJump ? 0 : 0.06 * Math.sin(t * 0.47));
     const phaseR = q;
-    const phaseL = q + Math.PI + 0.1 * Math.sin(t * 0.63);
+    const phaseL = q + Math.PI + (highJump ? 0 : 0.1 * Math.sin(t * 0.63));
     const walking = kind === 'walk' || kind === 'march' || (highJump && jumpPhase < 0.28);
     const jumping = kind === 'jump';
     const smoothstep = value => { const u = Math.max(0, Math.min(1, value)); return u * u * (3 - 2 * u); };
