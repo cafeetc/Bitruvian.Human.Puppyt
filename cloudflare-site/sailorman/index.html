@@ -123,10 +123,13 @@ header{display:flex;align-items:center;gap:16px;padding:0 18px;background:#30303
     };
     const stepR = Math.floor(phaseR / TAU);
     const stepL = Math.floor(phaseL / TAU);
-    const strideR = recipe.stride + 24 * seededNoise(stepR, seed);
-    const strideL = recipe.stride - 4 + 25 * seededNoise(stepL + 17, seed);
-    const liftR = recipe.lift + 18 * seededNoise(stepR + 31, seed);
-    const liftL = recipe.lift + 17 * seededNoise(stepL + 47, seed);
+    // Keep the repeated gait cycle regular while retaining mild seeded asymmetry.
+    const strideVariation = 6;
+    const liftVariation = 5;
+    const strideR = recipe.stride + strideVariation * seededNoise(stepR, seed);
+    const strideL = recipe.stride - 4 + strideVariation * seededNoise(stepL + 17, seed);
+    const liftR = recipe.lift + liftVariation * seededNoise(stepR + 31, seed);
+    const liftL = recipe.lift + liftVariation * seededNoise(stepL + 47, seed);
     const angles = { ...base.angles };
     let x = 0;
     let y = 0;
