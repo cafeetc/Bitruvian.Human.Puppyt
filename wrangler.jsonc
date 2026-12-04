@@ -1,5 +1,6 @@
 {
   "name": "bitruvian-human-puppyt",
+  "account_id": "0298038aa5592fe33807d39397583da2",
   "compatibility_date": "2026-12-03",
   "assets": {
     "directory": "./cloudflare-site",
